@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simplified SVG wiring diagram: Raspberry Pi <-> Fingerprint sensor (UART), Keypad (GPIO), Relay, ESP32 Beacon -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <style>
+    .title { font: bold 20px Arial; }
+    .label { font: 13px Arial; fill:#111; }
+    .box { stroke:#222; fill:#f7f7f7; stroke-width:1.2; rx:8; }
+    .conn { stroke:#0074D9; stroke-width:2; }
+    .small { font: 11px Arial; }
+  </style>
+
+  <text x="20" y="28" class="title">Biometric Lock - Wiring Overview</text>
+
+  <!-- Raspberry Pi block -->
+  <rect x="40" y="60" width="300" height="200" class="box" />
+  <text x="60" y="90" class="label">Raspberry Pi 4 (GPIO Header)</text>
+  <text x="60" y="115" class="small">UART TX/RX: GPIO14 (TX), GPIO15 (RX)</text>
+  <text x="60" y="135" class="small">GPIO pins: for keypad rows/cols & tamper</text>
+  <text x="60" y="155" class="small">5V & GND for modules (use regulated supply)</text>
+
+  <!-- Fingerprint sensor -->
+  <rect x="420" y="60" width="260" height="90" class="box" />
+  <text x="440" y="90" class="label">Fingerprint Sensor (R307 / GT-521)</text>
+  <text x="440" y="115" class="small">VCC (5V), GND, TX -> Pi RX (GPIO15), RX -> Pi TX (GPIO14)</text>
+
+  <!-- Keypad -->
+  <rect x="420" y="170" width="220" height="100" class="box" />
+  <text x="440" y="200" class="label">4x4 Keypad</text>
+  <text x="440" y="225" class="small">Connect 8 pins to Pi GPIO (use matrix scanning with pull-ups)</text>
+
+  <!-- Relay / Lock -->
+  <rect x="40" y="300" width="300" height="140" class="box" />
+  <text x="60" y="330" class="label">Relay / MOSFET Driver</text>
+  <text x="60" y="355" class="small">Control GPIO -> relay IN (use transistor/MOSFET if required)</text>
+  <text x="60" y="375" class="small">Solenoid 5V powered via separate supply; relay switches ground/5V as appropriate</text>
+
+  <!-- ESP32 Beacon -->
+  <rect x="420" y="300" width="260" height="90" class="box" />
+  <text x="440" y="330" class="label">ESP32 Proximity Beacon</text>
+  <text x="440" y="355" class="small">BLE advert / WiFi probe; powered separately or via Pi 5V</text>
+
+  <!-- Tamper switch -->
+  <rect x="740" y="60" width="200" height="90" class="box" />
+  <text x="760" y="90" class="label">Tamper Microswitch</text>
+  <text x="760" y="115" class="small">Normally closed when sealed; GPIO monitors open/closed</text>
+
+  <!-- Connections (lines) -->
+  <line x1="340" y1="120" x2="420" y2="120" class="conn"/> <!-- UART line TX/RX -->
+  <text x="360" y="110" class="small">UART</text>
+
+  <line x1="340" y1="320" x2="420" y2="340" class="conn"/> <!-- Relay -->
+  <text x="360" y="310" class="small">GPIO -> Relay IN</text>
+
+  <line x1="340" y1="200" x2="420" y2="200" class="conn"/> <!-- keypad -->
+  <text x="360" y="190" class="small">GPIO matrix</text>
+
+  <line x1="680" y1="340" x2="740" y2="340" class="conn"/> <!-- ESP32 power/link -->
+  <text x="690" y="330" class="small">Optional power / signal</text>
+
+  <line x1="300" y1="400" x2="300" y2="540" stroke="#bbb" stroke-dasharray="4 2"/>
+  <text x="310" y="440" class="small">5V power supply (common GND)</text>
+
+  <text x="40" y="470" class="small">Note: Use level shifters for any 5V UART to 3.3V lines. Ensure common ground between devices. Include flyback diode for solenoid/MOSFET circuits.</text>
+</svg>

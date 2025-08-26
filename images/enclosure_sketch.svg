@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <style>
+    .title { font: bold 18px Arial; }
+    .label { font: 12px Arial; fill:#111; }
+    .box { stroke:#333; fill:#fff; rx:6; }
+  </style>
+  <text x="20" y="28" class="title">Enclosure Sketch (mounting & component layout)</text>
+  <rect x="40" y="60" width="320" height="220" class="box" />
+  <text x="60" y="90" class="label">Front panel: Fingerprint sensor (center), Keypad (below), Status LEDs (right)</text>
+  <rect x="420" y="60" width="320" height="220" class="box" />
+  <text x="440" y="90" class="label">Internal: Raspberry Pi, ESP32 (secured), Relay, Power supply, Tamper switch</text>
+  <text x="60" y="140" class="label">Mount solenoid at door/cabinet strike point; ensure mechanical reinforcement</text>
+</svg>

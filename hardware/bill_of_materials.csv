@@ -1,0 +1,12 @@
+part_id,description,example_supplier,part_number,qty,unit_price_usd,notes
+P1,Raspberry Pi 4 Model B 4GB,element14,raspberrypi-4b-4gb,1,55.00,"Main controller"
+P2,Optical Fingerprint Sensor (TTL) R307,adafruit,R307-TTL,1,25.00,"Fingerprint module, TTL serial"
+P3,ESP32 Dev Board (WROOM-32),makerfabs,ESP32-WROOM-32,1,8.50,"BLE/WiFi proximity token"
+P4,4x4 Matrix Keypad,amazon,4x4-keypad,1,3.50,"PIN input"
+P5,Solid State Relay Module or N-channel MOSFET,amazon,SRL-MOD-1,1,6.00,"Drive solenoid"
+P6,5V Solenoid Lock / Electric Strike,amazon,solenoid-5v-60mm,1,18.00,"Check mounting and current draw"
+P7,Power Supply 5V 4A,meanwell,MP-5V4A,1,16.00,"Supply Pi + peripherals"
+P8,Tamper microswitch,amazon,micro-switch,1,1.50,"Detect enclosure open"
+P9,Jumper wires,amazon,dupont-set,1,3.00,"Wiring"
+P10,PCB protoboard,seeedstudio,proto-board,1,4.00,"Optional"
+P11,Enclosure (metal recommended),local,custom-enclosure,1,30.00,"Mounting and tamper resistance"
